@@ -1,3 +1,6 @@
+import pandaImage from "../imgs/pandaEating.jpg";
+import loadBooking from "./booking";
+
 const loadHome = () => {
   const content = document.getElementById("content");
 
@@ -14,10 +17,18 @@ const loadHome = () => {
   description.textContent =
     "Nestled in the heart of the city, Belly of the Dragon has been serving legendary noodle dishes since Master Panda first discovered that kung fu and carbs go hand in hand. Come hungry. Leave waddling.";
 
+  const img = document.createElement("img");
+  img.src = pandaImage;
+  img.alt = "A very happy panda eating noodles";
+  img.id = "panda-img";
+
   container.appendChild(hero);
+  container.appendChild(img);
   container.appendChild(tagline);
   container.appendChild(description);
   content.appendChild(container);
+
+  loadBooking();
 };
 
 export default loadHome;
